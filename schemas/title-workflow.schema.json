@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/BWB03/helm-amazon-title-workflow/schemas/title-workflow.schema.json",
+  "title": "Amazon Title 75 Workflow Result",
+  "type": "object",
+  "required": ["source", "results"],
+  "properties": {
+    "source": {
+      "type": "object",
+      "required": ["catalog_cli_query", "clr_file", "generated_at"],
+      "properties": {
+        "catalog_cli_query": { "const": "mobile-title-readiness" },
+        "clr_file": { "type": "string" },
+        "generated_at": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "sku",
+          "old_title",
+          "old_title_char_count",
+          "recommended_title",
+          "recommended_title_char_count",
+          "confidence_score",
+          "human_review_required"
+        ],
+        "properties": {
+          "sku": { "type": "string" },
+          "row": { "type": "integer" },
+          "product_type": { "type": "string" },
+          "old_title": { "type": "string" },
+          "old_title_char_count": { "type": "integer" },
+          "recommended_title": { "type": "string", "maxLength": 75 },
+          "recommended_title_char_count": { "type": "integer", "maximum": 75 },
+          "proposed_item_highlights": {
+            "type": "array",
+            "items": { "type": "string", "maxLength": 125 }
+          },
+          "retained_terms": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "dropped_terms": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "keyword_evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["term", "source"],
+              "properties": {
+                "term": { "type": "string" },
+                "source": { "type": "string" },
+                "search_volume": { "type": ["integer", "null"] },
+                "relevance": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+                "notes": { "type": "string" }
+              },
+              "additionalProperties": true
+            }
+          },
+          "score_breakdown": {
+            "type": "object",
+            "properties": {
+              "retained_weighted_keyword_value": { "type": "number", "minimum": 0, "maximum": 40 },
+              "compliance_fit": { "type": "number", "minimum": 0, "maximum": 25 },
+              "readability_and_intent": { "type": "number", "minimum": 0, "maximum": 20 },
+              "risk_flags": { "type": "number", "minimum": 0, "maximum": 15 }
+            },
+            "additionalProperties": false
+          },
+          "confidence_score": { "type": "number", "minimum": 0, "maximum": 100 },
+          "reviewer_notes": { "type": "string" },
+          "human_review_required": { "const": true }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}
