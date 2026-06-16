@@ -7,9 +7,21 @@ Rewrite overlong Amazon product titles so the first 75 characters preserve the h
 ## Inputs
 
 - Amazon CLR file path.
-- Catalog CLI output from `mobile-title-readiness`.
+- Catalog CLI v2.2.0+ output from `mobile-title-readiness`.
 - Keyword/search-volume evidence from DataDive, Helium 10, or another MCP.
 - Any brand, compliance, or category-specific title rules from the operator.
+
+Before running the workflow, confirm the installed Catalog CLI exposes the query:
+
+```bash
+catalog list-queries --format json
+```
+
+If `mobile-title-readiness` is missing, upgrade Catalog CLI or install the current GitHub version:
+
+```bash
+pip install --upgrade git+https://github.com/BWB03/amazon-catalog-cli.git
+```
 
 ## Steps
 

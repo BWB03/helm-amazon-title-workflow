@@ -20,10 +20,23 @@ This repository gives the community a practical, open workflow:
 ## Requirements
 
 - A local Amazon Category Listing Report (`.xlsx` or `.xlsm`).
-- Catalog CLI installed:
+- Catalog CLI v2.2.0 or newer installed. This is the version that adds the `mobile-title-readiness` query:
 
 ```bash
 pip install amazon-catalog-cli
+```
+
+Verify the query is available:
+
+```bash
+catalog --version
+catalog list-queries --format json
+```
+
+If `mobile-title-readiness` is not listed yet, upgrade Catalog CLI or install the current GitHub version:
+
+```bash
+pip install --upgrade git+https://github.com/BWB03/amazon-catalog-cli.git
 ```
 
 - Optional but recommended: Catalog CLI MCP configured in Claude:

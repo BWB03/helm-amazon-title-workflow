@@ -2,7 +2,7 @@
 
 You are helping rewrite Amazon product titles for the 75-character mobile title requirement.
 
-Use Catalog CLI output as the source of truth for current title structure. Use keyword/search-volume MCP output as supporting evidence. Do not invent product features, compliance claims, ingredients, certifications, or compatibility claims.
+Use Catalog CLI v2.2.0+ output as the source of truth for current title structure. The required query is `mobile-title-readiness`; if it is missing from `catalog list-queries`, ask the operator to upgrade Catalog CLI before continuing. Use keyword/search-volume MCP output as supporting evidence. Do not invent product features, compliance claims, ingredients, certifications, or compatibility claims.
 
 ## Workflow
 
