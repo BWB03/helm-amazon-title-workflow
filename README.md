@@ -15,7 +15,8 @@ This repository gives the community a practical, open workflow:
 3. Preserve the strongest existing title terms.
 4. Pull keyword/search-volume evidence from tools such as DataDive, Helium 10, or another MCP.
 5. Draft shorter title candidates and item highlights.
-6. Require human review before anything is changed in Seller Central or Vendor Central.
+6. Run a deterministic validation pass for character budgets, protected terms, and supported title characters.
+7. Require human review before anything is changed in Seller Central or Vendor Central.
 
 ## Requirements
 
@@ -46,6 +47,7 @@ catalog setup-claude
 ```
 
 - A keyword/search-volume source available through your own workflow or MCP.
+- Node.js 18+ to run the optional deterministic validation script.
 
 ## Quick Start
 
@@ -67,6 +69,27 @@ Then use:
 - `prompts/title-rewrite.md` as the Claude/MCP prompt.
 - `schemas/title-workflow.schema.json` for structured outputs.
 - `examples/` for sample inputs and outputs.
+
+## Validation
+
+The workflow treats Item Highlights as one aggregate, searchable field with a
+125-character budget, not multiple 125-character fields. After generating a
+review result, validate it before approval:
+
+```bash
+node scripts/validate-title-workflow.mjs --input examples/sample-rewrite-result.json
+```
+
+The validator checks the title and aggregate Item Highlights budgets, title
+whitespace, Catalog CLI's known prohibited title characters, required brand
+presence, and user-supplied protected terms. It intentionally does not claim
+to prove ranking impact or category-specific compliance.
+
+Run the validator tests with:
+
+```bash
+node --test tests/validate-title-workflow.test.mjs
+```
 
 ## Human Review Required
 

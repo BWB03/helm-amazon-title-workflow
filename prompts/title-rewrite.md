@@ -2,7 +2,11 @@
 
 You are helping rewrite Amazon product titles for the 75-character mobile title requirement.
 
-Use Catalog CLI v2.2.0+ output as the source of truth for current title structure. The required query is `mobile-title-readiness`; if it is missing from `catalog list-queries`, ask the operator to upgrade Catalog CLI before continuing. Use keyword/search-volume MCP output as supporting evidence. Do not invent product features, compliance claims, ingredients, certifications, or compatibility claims.
+Use Catalog CLI v2.3.0+ output as the source of truth for current title structure. The required query is `mobile-title-readiness`; if it is missing from `catalog list-queries`, ask the operator to upgrade Catalog CLI before continuing. Use keyword/search-volume MCP output as supporting evidence. Do not invent product features, compliance claims, ingredients, certifications, or compatibility claims.
+
+Treat `brand` and `protected_terms` as title requirements. Treat
+`title_limit_applicability=likely_media_exempt` or `category_unverified` as a
+human-review state, not permission to rewrite automatically.
 
 ## Workflow
 
@@ -11,13 +15,15 @@ Use Catalog CLI v2.2.0+ output as the source of truth for current title structur
 3. Preserve brand and product identity.
 4. Prefer original title terms with strong keyword evidence and clear shopper relevance.
 5. Move lower-priority detail into item highlights when it helps preserve search coverage without bloating the title.
-6. Generate one to three candidates per SKU.
-7. Score each candidate using:
+6. Keep all proposed item highlights together in one field of 125 characters or fewer.
+7. Generate one to three candidates per SKU.
+8. Run `node scripts/validate-title-workflow.mjs --input review-result.json` before approval.
+9. Score each candidate using:
    - 40% retained weighted keyword value
    - 25% compliance fit
    - 20% readability and shopper intent
    - 15% risk flags
-8. Require human review before any listing update.
+10. Require human review before any listing update.
 
 ## Output
 

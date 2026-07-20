@@ -2,20 +2,23 @@
   "source": {
     "catalog_cli_query": "mobile-title-readiness",
     "clr_file": "/path/to/catalog.xlsx",
-    "generated_at": "2026-06-11T12:00:00Z"
+    "generated_at": "2026-06-11T12:00:00Z",
+    "catalog_cli_version": "2.3.0",
+    "brand": "Acme",
+    "protected_terms": ["water bottle"]
   },
   "results": [
     {
       "sku": "ACME-BOTTLE-32",
       "row": 7,
       "product_type": "WATER_BOTTLE",
+      "parent_sku": "",
+      "title_limit_applicability": "standard_limit",
       "old_title": "Acme Stainless Steel Water Bottle Insulated Leakproof Travel Bottle for Gym Cycling Camping",
       "old_title_char_count": 94,
       "recommended_title": "Acme Insulated Stainless Steel Water Bottle, Leakproof Travel",
       "recommended_title_char_count": 62,
-      "proposed_item_highlights": [
-        "Supports gym, cycling, camping, and daily travel use."
-      ],
+      "proposed_item_highlights": "Supports gym, cycling, camping, and daily travel use.",
       "retained_terms": ["acme", "insulated", "stainless", "steel", "water", "bottle", "leakproof", "travel"],
       "dropped_terms": ["gym", "cycling", "camping"],
       "keyword_evidence": [
@@ -34,6 +37,11 @@
         "risk_flags": 13
       },
       "confidence_score": 90,
+      "validation": {
+        "status": "pass",
+        "hard_failures": [],
+        "warnings": []
+      },
       "reviewer_notes": "Review punctuation and category-specific title rules before updating Amazon.",
       "human_review_required": true
     }

@@ -11,7 +11,14 @@
       "properties": {
         "catalog_cli_query": { "const": "mobile-title-readiness" },
         "clr_file": { "type": "string" },
-        "generated_at": { "type": "string" }
+        "generated_at": { "type": "string" },
+        "catalog_cli_version": { "type": "string" },
+        "brand": { "type": "string" },
+        "protected_terms": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        }
       },
       "additionalProperties": true
     },
@@ -32,14 +39,15 @@
           "sku": { "type": "string" },
           "row": { "type": "integer" },
           "product_type": { "type": "string" },
+          "parent_sku": { "type": "string" },
+          "title_limit_applicability": {
+            "enum": ["standard_limit", "likely_media_exempt", "category_unverified"]
+          },
           "old_title": { "type": "string" },
           "old_title_char_count": { "type": "integer" },
           "recommended_title": { "type": "string", "maxLength": 75 },
           "recommended_title_char_count": { "type": "integer", "maximum": 75 },
-          "proposed_item_highlights": {
-            "type": "array",
-            "items": { "type": "string", "maxLength": 125 }
-          },
+          "proposed_item_highlights": { "type": "string", "maxLength": 125 },
           "retained_terms": {
             "type": "array",
             "items": { "type": "string" }
@@ -74,6 +82,21 @@
             "additionalProperties": false
           },
           "confidence_score": { "type": "number", "minimum": 0, "maximum": 100 },
+          "validation": {
+            "type": "object",
+            "properties": {
+              "status": { "enum": ["pass", "needs_review", "fail"] },
+              "hard_failures": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "warnings": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            },
+            "additionalProperties": false
+          },
           "reviewer_notes": { "type": "string" },
           "human_review_required": { "const": true }
         },

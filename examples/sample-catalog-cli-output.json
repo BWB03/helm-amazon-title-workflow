@@ -12,6 +12,9 @@
       "details": "Title length 94 exceeds 75 characters by 19",
       "product_type": "WATER_BOTTLE",
       "extra": {
+        "original_title": "Acme Stainless Steel Water Bottle Insulated Leakproof Travel Bottle for Gym Cycling Camping",
+        "brand": "Acme",
+        "parent_sku": "",
         "title_char_count": 94,
         "max_title_chars": 75,
         "over_by": 19,
@@ -20,9 +23,12 @@
         "priority_zone_terms": ["acme", "stainless", "steel", "water", "bottle", "insulated", "leakproof", "travel", "gym"],
         "overflow_terms": ["cycling", "camping"],
         "all_significant_terms": ["acme", "stainless", "steel", "water", "bottle", "insulated", "leakproof", "travel", "gym", "cycling", "camping"],
+        "title_limit_applicability": "standard_limit",
         "item_highlights_present": false,
         "item_highlights_char_count": 0,
         "item_highlights_max_chars": 125,
+        "item_highlights_remaining_chars": 125,
+        "item_highlights_over_limit": false,
         "recommended_action": "Rewrite title to 75 characters or less, preserve the highest-value terms, and move supporting detail into item highlights for human review."
       }
     }

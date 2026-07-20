@@ -7,7 +7,8 @@ Rewrite overlong Amazon product titles so the first 75 characters preserve the h
 ## Inputs
 
 - Amazon CLR file path.
-- Catalog CLI v2.2.0+ output from `mobile-title-readiness`.
+- Catalog CLI v2.3.0+ output from `mobile-title-readiness`.
+- Brand name and any terms that must remain in the rewritten title.
 - Keyword/search-volume evidence from DataDive, Helium 10, or another MCP.
 - Any brand, compliance, or category-specific title rules from the operator.
 
@@ -37,6 +38,7 @@ catalog_check(query="mobile-title-readiness", file="/path/to/catalog.xlsx")
 - `priority_zone_terms`
 - `overflow_terms`
 - current title and title character count
+- brand, parent SKU, and `title_limit_applicability`
 - existing item highlight status
 
 3. Query keyword/search-volume tools for the extracted terms.
@@ -54,7 +56,20 @@ Each title candidate must:
 - avoid changing product meaning,
 - move lower-priority supporting detail into item highlights where useful.
 
-5. Score each candidate.
+Treat Item Highlights as one combined field with a maximum of 125 characters
+total. Do not generate multiple separate 125-character values.
+
+5. Validate every candidate before scoring it.
+
+```bash
+node scripts/validate-title-workflow.mjs --input review-result.json
+```
+
+Rows with hard failures stay out of the approval queue. Rows marked as likely
+media-exempt or category-unverified stay in human review until an operator
+confirms the rule applies.
+
+6. Score each candidate.
 
 Use this weighting:
 
@@ -63,11 +78,11 @@ Use this weighting:
 - 20% readability and shopper intent
 - 15% risk flags, such as missing brand, unclear product type, or compliance-sensitive claims
 
-6. Produce a human review table.
+7. Produce a human review table.
 
 Include old title, new title, proposed item highlights, retained terms, dropped terms, evidence sources, confidence score, and reviewer notes.
 
-7. Stop for operator approval.
+8. Stop for operator approval.
 
 Do not update Seller Central, Vendor Central, feeds, or flat files in this v1 workflow.
 
